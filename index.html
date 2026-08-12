@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <style>
+        .result {
+            font-size: 20px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="question-container"></div>
+    <button onclick="submitQuiz()">Submit</button>
+    <div id="result" class="result"></div>
+
+    <script>
+        const questions = [
+    { q: 'What does HTML stand for?', options: ['HyperText Markup Language', 'HyperText Markdown Language', 'Hyper Transfer Markup Language', 'None of the above'], answer: 0 },
+    { q: 'Which tag defines a paragraph?', options: ['h1', 'p', 'div', 'span'], answer: 1 },
+    { q: 'Which tag is used to create a link?', options: ['a', 'link', 'href', 'src'], answer: 0 },
+    { q: 'What attribute is used to specify an image source?', options: ['src', 'href', 'alt', 'image'], answer: 0 },
+    { q: 'Which tag is used for the largest heading?', options: ['h1', 'h2', 'h3', 'header'], answer: 0 },
+    { q: 'Which tag is used to create a list item?', options: ['&lt;ul&gt;', '&lt;ol&gt;', '&lt;li&gt;', '&lt;item&gt;'], answer: 2 },
+    { q: 'What is the correct HTML element for inserting a line break?', options: ['&lt;break&gt;', '&lt;br&gt;', '&lt;lb&gt;', '&lt;line&gt;'], answer: 1 },
+    { q: 'Which tag is used to define an unordered list?', options: ['&lt;ul&gt;', '&lt;ol&gt;', '&lt;li&gt;', '&lt;list&gt;'], answer: 0 },
+    { q: 'What is the correct HTML element for inserting a horizontal line?', options: ['&lt;hr&gt;', '&lt;line&gt;', '&lt;break&gt;', '&lt;horizontal&gt;'], answer: 0 },
+    { q: 'Which HTML element is used to specify a table?', options: ['&lt;table&gt;', '&lt;td&gt;', '&lt;tr&gt;', '&lt;thead&gt;'], answer: 0 },
+
+
+            // CSS Questions
+            { q: 'What does CSS stand for?', options: ['Cascading Style Sheets', 'Creative Style Sheets', 'Colorful Style Sheets', 'None of the above'], answer: 0 },
+            { q: 'Which property is used to change the background color?', options: ['bg-color', 'background-color', 'color', 'background'], answer: 1 },
+            { q: 'Which CSS property controls the text size?', options: ['font-size', 'text-size', 'text-style', 'font-weight'], answer: 0 },
+            { q: 'Which property is used to align text to the center?', options: ['text-align', 'center-align', 'align-text', 'text-center'], answer: 0 },
+            { q: 'What property is used to change the font?', options: ['font-family', 'font-style', 'font-weight', 'text-font'], answer: 0 },
+            { q: 'Which property is used to change the text color?', options: ['color', 'font-color', 'text-color', 'bg-color'], answer: 0 },
+            { q: 'Which property defines the space between the elements?', options: ['padding', 'margin', 'border', 'spacing'], answer: 1 },
+            { q: 'Which property is used to set the width of a box?', options: ['box-width', 'width', 'box-size', 'container-width'], answer: 1 },
+            { q: 'How do you add a comment in CSS?', options: ['<!-- comment -->', '// comment', '/** comment **/', '# comment'], answer: 2 },
+            { q: 'Which property is used to set an element’s opacity?', options: ['visibility', 'opacity', 'transparent', 'none'], answer: 1 },
+
+            // JavaScript Questions
+            { q: 'Which keyword declares a variable in JavaScript?', options: ['let', 'var', 'const', 'All of the above'], answer: 3 },
+            { q: 'What is the correct syntax for a JavaScript function?', options: ['function myFunc()', 'function:myFunc()', 'func myFunc()', 'myFunc():function'], answer: 0 },
+            { q: 'Which operator is used to assign a value to a variable?', options: ['=', ':', '==', '=>'], answer: 0 },
+            { q: 'Which method is used to convert a string to a number in JavaScript?', options: ['parseInt()', 'toNumber()', 'parseFloat()', 'Number()'], answer: 0 },
+            { q: 'What does the "===" operator do in JavaScript?', options: ['Checks for value and type equality', 'Checks for value equality only', 'Checks for type equality only', 'None of the above'], answer: 0 },
+            { q: 'Which method is used to add an item to the end of an array in JavaScript?', options: ['push()', 'pop()', 'shift()', 'unshift()'], answer: 0 },
+            { q: 'How do you write a comment in JavaScript?', options: ['// comment', '/* comment */', '<!-- comment -->', '# comment'], answer: 1 },
+            { q: 'Which symbol is used for single-line comments in JavaScript?', options: ['//', '#', '<!--', ';'], answer: 0 },
+            { q: 'Which method is used to remove the last item of an array in JavaScript?', options: ['pop()', 'shift()', 'slice()', 'splice()'], answer: 0 },
+            { q: 'Which event is fired when a user clicks a button?', options: ['onclick', 'onchange', 'onload', 'onmouseover'], answer: 0 }
+        ];
+
+        const selectedAnswers = [];
+
+        function renderQuestions() {
+            const container = document.getElementById('question-container');
+            container.innerHTML = questions.map((question, index) => `
+                <div>
+                    <p>${index + 1}. ${question.q}</p>
+                    ${question.options.map((option, optionIndex) => `
+                        <label><input type="radio" name="question${index}" onclick="saveAnswer(${index}, ${optionIndex})"> ${option}</label><br>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function saveAnswer(questionIndex, optionIndex) {
+            selectedAnswers[questionIndex] = optionIndex;
+        }
+
+        function submitQuiz() {
+            const score = selectedAnswers.filter((answer, index) => answer === questions[index].answer).length;
+            const resultContainer = document.getElementById('result');
+            resultContainer.textContent = `Your score: ${score} out of ${questions.length}`;
+        }
+
+        renderQuestions();
+    </script>
+</body>
+</html>

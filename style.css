@@ -1,0 +1,86 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F7F2F9; 
+    color: #333; 
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #FF1493; 
+    margin-top: 30px;
+}
+
+#question-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #FDE0DC; 
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#question-container p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #8B008B; 
+    margin-bottom: 20px;
+}
+
+/* Style for the radio buttons and labels */
+label {
+    font-size: 1rem;
+    color: #228B22; 
+    margin-bottom: 10px;
+    display: block;
+}
+
+input[type="radio"] {
+    margin-right: 10px;
+}
+
+button {
+    background-color: #32CD32; 
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    margin: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #28A745; 
+}
+
+.footer {
+    background-color: #2E8B57; 
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Style for the Next and Submit buttons */
+footer button {
+    background-color: #FF69B4; 
+}
+
+footer button:hover {
+    background-color: #FF1493; 
+}
+
+.alert {
+    padding: 15px;
+    color: #fff;
+    background-color: #FF6347; 
+    text-align: center;
+    margin-top: 20px;
+}
+
